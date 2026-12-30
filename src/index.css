@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #0d0d12;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #0d0d12;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.kenter-kpi-card {
+  background-color: #f7f7fa;
+  box-shadow: 0 18px 45px -20px rgba(6, 4, 9, 0.14);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.kenter-kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 55px -20px rgba(147, 118, 220, 0.25);
+}
+
+.kenter-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.kenter-pill-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(147, 118, 220, 0.45);
+}
+
+.kenter-dotted-lavender {
+  background-color: #e7ecff;
+  background-image: radial-gradient(rgba(147, 118, 220, 0.18) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+/* Smooth touch horizontal scrolling without ugly mobile scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
